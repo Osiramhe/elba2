@@ -1,14 +1,4 @@
-<?php
-if(empty($_SESSION)){ // if the session not yet started
-   session_start();
-}
-/*
-if(!isset($_SESSION['AdminId'])) { //if not yet logged in
-   header("Location:login.php?Not logged in");// send to login page
-   exit;
-}
-*/
-?>
+<?php require_once __DIR__ . "/auth.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -107,14 +97,14 @@ if(!isset($_SESSION['AdminId'])) { //if not yet logged in
                                                         
                                                         echo '
                                                     <tr class="odd gradeX">
-                                                        <td>'.$row["username"].'</td>
-                                                        <td>'.$row["email"].'</td>
-                                                        <td>'.$row["p_name"].'</td>
-                                                        <td class="center">#'.$row["p_price"].'</td>
-                                                        <td class="center">#'.$row["total"].'</td>
-                                                        <td class="center">'.$row["date"].'</td>
+                                                        <td>'.e($row["username"]).'</td>
+                                                        <td>'.e($row["email"]).'</td>
+                                                        <td>'.e($row["p_name"]).'</td>
+                                                        <td class="center">#'.e($row["p_price"]).'</td>
+                                                        <td class="center">#'.e($row["total"]).'</td>
+                                                        <td class="center">'.e($row["date"]).'</td>
                                                         
-                                                        <td class="center">'.$row["time"].'</td>
+                                                        <td class="center">'.e($row["time"]).'</td>
                                                         <td class="row">
                                                             <div class="pp__btn col-xs-6">
                                                             <a class="btn btn-primary" href="#">More</a>
